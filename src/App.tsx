@@ -10,6 +10,8 @@ import { Dashboard } from './pages/Dashboard'
 
 import type { Task } from './interfaces/task'
 
+import { TaskDragProvider } from './components/dnd/TaskDragProvider'
+
 function App() {
   const { theme, toggleTheme } = useTheme()
   const taskManager = useTasks()
@@ -43,7 +45,11 @@ function App() {
         onNewTask={openNewTaskModal}
       />
 
-      <Dashboard
+      <TaskDragProvider
+        tasks={taskManager.tasks}
+        onMoveTask={taskManager.moveTask}
+      >
+        <Dashboard
           getTasksByPosition={taskManager.getTasksByPosition}
           completedTasks={taskManager.completedTasks}
           onEditTask={openEditTaskModal}
@@ -52,7 +58,8 @@ function App() {
           onRestoreTask={taskManager.restoreTask}
           onToggleImportant={taskManager.toggleImportant}
           onToggleUrgent={taskManager.toggleUrgent}
-      />
+        />
+      </TaskDragProvider>
 
       {taskManager.lastDeletedTask && (
   <div
