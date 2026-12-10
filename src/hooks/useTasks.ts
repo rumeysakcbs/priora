@@ -1,9 +1,8 @@
 import { useReducer } from 'react'
 
-import {
-  taskReducer,
-  initialTaskState,
-} from '../reducers/taskReducer'
+import { taskReducer } from '../reducers/taskReducer'
+
+
 
 import type {
   Task,
@@ -13,12 +12,15 @@ import type {
 } from '../interfaces/task'
 
 import { validateTaskInput } from '../utils/validation'
-
+import {
+  initializeTaskState,
+} from '../utils/taskStateInitializer'
 
 export function useTasks() {
   const [state, dispatch] = useReducer(
     taskReducer,
-    initialTaskState
+    undefined,
+    initializeTaskState
   )
 
   function addTask(input: CreateTaskInput) {

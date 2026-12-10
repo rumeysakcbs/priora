@@ -5,7 +5,11 @@ import { renderHook, act } from '@testing-library/react'
 import { useTasks } from '../hooks/useTasks'
 
 import type { CreateTaskInput } from '../interfaces/task'
+import {
+  saveTasks,
+} from '../services/taskStorage'
 
+import type { Task } from '../interfaces/task'
 const validInput: CreateTaskInput = {
   title: 'Prepare project report',
   description: 'Complete documentation.',
@@ -207,5 +211,38 @@ describe('useTasks Hook', () => {
     expect(result.current.activeTasks).toHaveLength(1)
     expect(result.current.completedTasks).toHaveLength(0)
     expect(result.current.tasks[0]?.position).toBe('inbox')
+  })
+})
+
+
+describe('useTasks Hydration', () => {
+  it('loads stored tasks when initialized', () => {
+    const timestamp =
+      '2026-12-10T10:00:00.000Z'
+
+    const storedTask: Task = {
+      id: 'stored-task-001',
+      title: 'Stored task',
+      isImportant: true,
+      isUrgent: false,
+      position: 'q3',
+      isCompleted: false,
+      createdAt: timestamp,
+      updatedAt: timestamp,
+    }
+
+    saveTasks([storedTask])
+
+    const { result } = renderHook(
+      () => useTasks()
+    )
+
+    expect(result.current.tasks).toEqual([
+      storedTask,
+    ])
+
+    expect(
+      result.current.getTasksByPosition('q3')
+    ).toEqual([storedTask])
   })
 })
