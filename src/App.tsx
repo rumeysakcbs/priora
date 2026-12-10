@@ -17,6 +17,7 @@ import type {
   Task,
   TaskPosition,
 } from './interfaces/task'
+import { StorageErrorBanner } from './components/ui/StorageErrorBanner'
 
 function App() {
   const { theme, toggleTheme } = useTheme()
@@ -76,6 +77,14 @@ function App() {
         onToggleTheme={toggleTheme}
         onNewTask={openNewTaskModal}
       />
+      {taskManager.storageError && (
+        <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
+           <StorageErrorBanner
+              error={taskManager.storageError}
+              onRetry={taskManager.retrySave}
+    />
+  </div>
+)}
 
       <TaskDragProvider
         tasks={taskManager.tasks}

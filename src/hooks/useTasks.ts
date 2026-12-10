@@ -3,6 +3,7 @@ import {
   useEffect,
   useRef,
   useCallback,
+  useState,
 } from 'react'
 import { useUndoTimeout } from './useUndoTimeout'
 import {
@@ -30,34 +31,54 @@ import {
   initializeTaskState,
 } from '../utils/taskStateInitializer'
 
+import type { StorageError } from '../interfaces/storage'
 export function useTasks() {
   const [state, dispatch] = useReducer(
     taskReducer,
     undefined,
     initializeTaskState
   )
+    const [storageError, setStorageError] =
+    useState<StorageError>(null)
+
   const lastSavedTasks = useRef(state.tasks)
-useEffect(() => {
-  if (lastSavedTasks.current === state.tasks) {
-    return
-  }
 
-  const storedData = loadStoredTasks()
+  const persistTasks = useCallback((tasks: Task[]) => {
+    const storedData = loadStoredTasks()
 
-  if (!isValidTaskArray(storedData)) {
-    const backedUp = backupCorruptedTasks()
+    if (!isValidTaskArray(storedData)) {
+      const backedUp = backupCorruptedTasks()
 
-    if (!backedUp) {
+      if (!backedUp) {
+        setStorageError('backup_failed')
+        return false
+      }
+    }
+
+    const saved = saveTasks(tasks)
+
+    if (!saved) {
+      setStorageError('save_failed')
+      return false
+    }
+
+    lastSavedTasks.current = tasks
+    setStorageError(null)
+
+    return true
+  }, [])
+
+  useEffect(() => {
+    if (lastSavedTasks.current === state.tasks) {
       return
     }
-  }
 
-  const saved = saveTasks(state.tasks)
+    persistTasks(state.tasks)
+  }, [state.tasks, persistTasks])
 
-  if (saved) {
-    lastSavedTasks.current = state.tasks
+  function retrySave() {
+    return persistTasks(state.tasks)
   }
-}, [state.tasks])
 
   function addTask(input: CreateTaskInput) {
     const validation = validateTaskInput(input)
@@ -213,6 +234,9 @@ useEffect(() => {
     activeTasks,
     completedTasks,
     lastDeletedTask: state.lastDeletedTask,
+
+    storageError,
+    retrySave,
 
     addTask,
     updateTask,
