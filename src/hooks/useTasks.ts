@@ -1,5 +1,5 @@
-import { useReducer } from 'react'
-
+import { useReducer, useEffect, useRef } from 'react'
+import { saveTasks } from '../services/taskStorage'
 import { taskReducer } from '../reducers/taskReducer'
 
 
@@ -22,6 +22,18 @@ export function useTasks() {
     undefined,
     initializeTaskState
   )
+  const lastSavedTasks = useRef(state.tasks)
+  useEffect(() => {
+  if (lastSavedTasks.current === state.tasks) {
+    return
+  }
+
+  const saved = saveTasks(state.tasks)
+
+  if (saved) {
+    lastSavedTasks.current = state.tasks
+  }
+}, [state.tasks])
 
   function addTask(input: CreateTaskInput) {
     const validation = validateTaskInput(input)
