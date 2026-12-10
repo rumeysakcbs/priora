@@ -5,32 +5,109 @@
 
 *Make space for what matters.*
 
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-294%20Passed-success)
+![Coverage](https://img.shields.io/badge/Coverage-97.75%25-success)
+![Lighthouse](https://img.shields.io/badge/Lighthouse-100%2F100-success)
+
 PRIORA is a personal task and priority management application
-built around the Eisenhower Matrix. It helps users organize
-their responsibilities, identify priorities, and focus on
-meaningful work through a calm and intuitive interface.
+built around the Eisenhower Matrix.
+
+It helps users organize their responsibilities, manage
+priorities, and focus on meaningful work through a calm,
+intuitive, and visually consistent interface.
 
 The application is developed as an independent frontend
 using React, TypeScript, Vite, and Tailwind CSS.
 
 ---
 
+## Screenshots
+
+### Light Mode
+
+![PRIORA Light Mode Dashboard](docs/screenshots/01-dashboard-light.png)
+
+### Dark Mode
+
+![PRIORA Dark Mode Dashboard](docs/screenshots/02-dashboard-dark.png)
+
+<details>
+<summary><strong>View more application screenshots</strong></summary>
+
+### Empty Dashboard
+
+![PRIORA Empty Dashboard](docs/screenshots/03-empty-dashboard.png)
+
+### Task Creation and Editing
+
+<p align="center">
+  <img src="docs/screenshots/04-create-task.png" width="48%" alt="Create Task Modal" />
+  <img src="docs/screenshots/05-edit-task.png" width="48%" alt="Edit Task Modal" />
+</p>
+
+### Completed Tasks
+
+![Completed Tasks](docs/screenshots/06-completed-tasks.png)
+
+### Storage Error Handling
+
+![Storage Error and Retry Mechanism](docs/screenshots/07-storage-error.png)
+
+The application displays a persistent error notification
+when browser storage operations fail, allowing users
+to retry saving their changes.
+
+</details>
+
+---
+
+## Table of Contents
+
+- [Project Overview](#project-overview)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Software Architecture](#software-architecture)
+- [Data Model](#data-model)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Available Scripts](#available-scripts)
+- [Testing and Code Quality](#testing-and-code-quality)
+- [Lighthouse Results](#lighthouse-results)
+- [Design Decisions](#design-decisions)
+- [Known Limitations](#known-limitations)
+- [Future Improvements](#future-improvements)
+- [Project Documentation](#project-documentation)
+- [Project Status](#project-status)
+- [Author](#author)
+
+---
+
 ## Project Overview
 
-PRIORA combines traditional task management with visual
-priority planning.
+Traditional task management applications often present
+responsibilities as a single list, making it difficult
+to distinguish between urgent and important activities.
 
-Instead of maintaining a single task list, users can organize
-their tasks into four priority categories based on the
-Eisenhower Matrix.
+PRIORA addresses this problem by combining task management
+with visual priority planning through the Eisenhower Matrix.
 
-The project focuses on:
+The application allows users to organize tasks into four
+priority categories while maintaining an independent Inbox
+for newly created tasks.
+
+The project was developed with a focus on:
 
 - Component-based frontend architecture
+- Separation of concerns
 - Predictable state management
-- Type safety and runtime data validation
+- Type-safe software development
+- Runtime data validation
 - Intuitive drag-and-drop interactions
-- Persistent local data storage
+- Persistent browser-based storage
 - Error handling and recovery
 - Automated software testing
 - Accessible and consistent user interfaces
@@ -46,20 +123,37 @@ The project focuses on:
 - Manage Important and Urgent labels independently.
 - Complete tasks and restore completed tasks.
 - Undo the most recent deletion within 8 seconds.
+- Validate task input before accepting changes.
 
 ### Eisenhower Matrix
 
+PRIORA organizes tasks into four priority categories:
+
 | Category | Priority | Purpose |
 | --- | --- | --- |
-| Do First | Important & Urgent | Immediate attention |
-| Schedule | Important & Not Urgent | Planned activities |
-| Delegate | Not Important & Urgent | Lower-importance urgent tasks |
+| Do First | Important & Urgent | Tasks requiring immediate attention |
+| Schedule | Important & Not Urgent | Important activities that can be planned |
+| Delegate | Not Important & Urgent | Urgent activities with lower importance |
 | Eliminate | Not Important & Not Urgent | Low-priority activities |
 
 New tasks are initially added to the Inbox.
 
-Users can move tasks between the Inbox and matrix categories
-using drag-and-drop interactions.
+Users can move tasks between the Inbox and the four
+matrix categories using drag-and-drop interactions.
+
+Priority labels and matrix placement remain independent,
+allowing users to organize tasks according to their
+personal preferences.
+
+### Drag and Drop
+
+- Move tasks between priority categories.
+- Move tasks from the Inbox to the matrix.
+- Return tasks from the matrix to the Inbox.
+- Preserve task labels during movement.
+- Validate movement operations.
+- Display visual movement feedback.
+- Support keyboard-based task movement.
 
 ### Deadline Management
 
@@ -72,33 +166,45 @@ using drag-and-drop interactions.
 Deadline status does not automatically change a task's
 priority labels or matrix position.
 
+### Completed Tasks
+
+- Separate collapsible completed tasks section
+- Task completion tracking
+- Restore completed tasks to the Inbox
+- Delete completed tasks
+- Display completed task counts
+
 ### Data Persistence
 
 - Automatic LocalStorage persistence
 - Runtime task schema validation
 - Recovery of valid tasks from corrupted data
+- Detection of malformed and duplicate task records
 - Backup of corrupted storage content
 - Storage failure notifications
 - Manual retry mechanism
 
-If a save operation fails, tasks remain available in the
-application's current memory state.
+If a save operation fails, tasks remain available in
+the application's current memory state.
 
-The user is notified that changes have not been saved and
-can retry the persistence operation.
+The user is notified that changes have not been saved
+and can retry the persistence operation before refreshing
+the page.
 
 ### User Experience
 
 - Soft Personal Journal visual identity
 - Light and Dark Mode
 - Persistent theme preference
+- Responsive layout implementation
 - Independent scrolling within desktop task containers
 - Collapsible completed tasks section
 - Keyboard navigation
-- Keyboard-based drag and drop
+- Visible keyboard focus indicators
 - Automatic initial focus in task modals
-- Form validation with contextual error messages
-- Responsive layout implementation
+- Contextual form validation messages
+- Accessible form labels and controls
+- Persistent storage error notifications
 
 ---
 
@@ -106,29 +212,32 @@ can retry the persistence operation.
 
 | Technology | Version | Purpose |
 | --- | --- | --- |
-| React | 19.3.1 | User interface |
+| React | 19.3.1 | User interface development |
 | TypeScript | 6.0.3 | Type-safe development |
-| Vite | 8.4.0 | Build tool and development server |
-| Tailwind CSS | 4.3.5 | Styling |
-| dnd-kit | 0.5.3 | Drag-and-drop interactions |
+| Vite | 8.4.2 | Build tool and development server |
+| Tailwind CSS | 4.3.5 | Styling and responsive layout |
+| @dnd-kit/react | 0.5.3 | Drag-and-drop interactions |
 | Lucide React | 1.89.0 | Interface icons |
 | Vitest | 5.1.2 | Automated testing |
-| React Testing Library | 16.3.3 | Component testing |
+| React Testing Library | 16.3.3 | Component and integration testing |
 | jsdom | 29.1.1 | Simulated DOM environment |
 | ESLint | 10.15.0 | Static code analysis |
+| LocalStorage | Browser API | Local data persistence |
 
-Versions reflect the dependency declarations in package.json.
-The verified production build used Vite 8.4.2.
+Versions reflect the dependency declarations in
+`package.json`, except Vite, which reflects the verified
+production build version.
 
 ---
 
 ## Software Architecture
 
-PRIORA follows a modular, component-based architecture
-with separation of concerns.
+PRIORA follows a modular, component-based frontend
+architecture with separation of concerns.
 
-The application is organized into presentation, state
-management, persistence, validation, and utility layers.
+The application is organized into presentation,
+application coordination, state management,
+persistence, validation, and utility layers.
 
 ```mermaid
 flowchart TD
@@ -138,55 +247,188 @@ flowchart TD
     Hooks[Custom Hooks]
     Reducer[Task Reducer]
     State[Application State]
-    Validation[Validation and Recovery]
+    Validation[Input Validation]
+    Recovery[Schema Validation and Recovery]
     Storage[Storage Service]
     LocalStorage[(Browser LocalStorage)]
 
     User --> UI
     UI --> App
     App --> Hooks
+    Hooks --> Validation
+    Validation --> Reducer
     Hooks --> Reducer
     Reducer --> State
     State --> UI
-    Hooks --> Validation
     State --> Storage
-    Storage <--> LocalStorage
-    LocalStorage --> Validation
-    Validation --> State
+    Storage --> LocalStorage
+    LocalStorage --> Recovery
+    Recovery --> State
 ```
 
 ### Presentation Layer
 
-React components are responsible for displaying tasks,
-priority categories, forms, notifications, and user
-interaction controls.
+React components are responsible for displaying:
+
+- Task cards
+- Priority categories
+- Task forms
+- Completed tasks
+- Theme controls
+- Notifications
+- Validation messages
+- Interaction controls
+
+The presentation layer receives application data and
+event handlers through component properties.
+
+### Application Layer
+
+`App.tsx` coordinates the main application components,
+task operations, theme management, modal state,
+drag-and-drop interactions, and notifications.
 
 ### State Management
 
-Task state is managed using React's useReducer hook.
+Task state is managed using React's `useReducer` hook.
 
-The reducer handles task-related actions, including:
+The reducer handles predictable state transitions
+for task-related operations.
 
-- Task creation and updates
-- Task deletion and undo
-- Task movement
-- Priority label changes
-- Task completion and restoration
+| Action | Responsibility |
+| --- | --- |
+| ADD_TASK | Create a new task |
+| UPDATE_TASK | Update task information |
+| DELETE_TASK | Remove a task |
+| UNDO_DELETE | Restore the most recently deleted task |
+| CLEAR_DELETED_TASK | Clear temporary undo state |
+| MOVE_TASK | Change task position |
+| TOGGLE_IMPORTANT | Change importance label |
+| TOGGLE_URGENT | Change urgency label |
+| COMPLETE_TASK | Mark a task as completed |
+| RESTORE_TASK | Restore a completed task to the Inbox |
 
-Custom hooks coordinate application behavior and persistence
-while keeping presentation components focused on rendering.
+Keeping state transitions separate from presentation
+components improves maintainability and testability.
+
+### Custom Hooks
+
+| Hook | Responsibility |
+| --- | --- |
+| useTasks | Task operations, state and persistence |
+| useTheme | Theme preference management |
+| useToast | Temporary movement notifications |
+| useUndoTimeout | Undo lifecycle and timeout management |
 
 ### Persistence Layer
 
-A dedicated storage service handles LocalStorage operations.
+A dedicated storage service handles reading, writing,
+and backing up task data.
 
-Runtime validation and recovery mechanisms help protect
-the application from malformed or inconsistent stored data.
+The application uses the following LocalStorage keys:
 
-### Validation Layer
+| Key | Purpose |
+| --- | --- |
+| priora.tasks.v1 | Main task data |
+| priora.tasks.backup.v1 | Backup of corrupted task data |
+| priora.theme | User theme preference |
 
-Task input and stored task objects are validated before
-being accepted by the relevant application workflows.
+The application validates stored data during initialization
+and recovers valid task records where possible.
+
+Before replacing corrupted storage content, the
+persistence mechanism attempts to back it up.
+
+If backup fails, the existing storage content is not
+overwritten.
+
+### Storage Error Handling
+
+```mermaid
+flowchart TD
+    A[Task State Updated]
+    B[Validate Existing Storage]
+    C{Stored Data Valid?}
+    D[Back Up Existing Data]
+    E{Backup Successful?}
+    F[Save Current Tasks]
+    G{Save Successful?}
+    H[Clear Storage Error]
+    I[Show Backup Error]
+    J[Show Save Error]
+    K[User Selects Retry]
+
+    A --> B
+    B --> C
+    C -->|Yes| F
+    C -->|No| D
+    D --> E
+    E -->|Yes| F
+    E -->|No| I
+    F --> G
+    G -->|Yes| H
+    G -->|No| J
+    I --> K
+    J --> K
+    K --> B
+```
+
+This mechanism prevents storage failures from being
+silently ignored and allows users to retry saving
+their current task state.
+
+---
+
+## Data Model
+
+The application uses a TypeScript task model to represent
+task information, priority labels, position, completion
+status, and timestamps.
+
+```typescript
+type TaskPosition =
+  | 'inbox'
+  | 'q1'
+  | 'q2'
+  | 'q3'
+  | 'q4'
+
+interface Task {
+  id: string
+  title: string
+  description?: string
+  deadline?: string
+
+  isImportant: boolean
+  isUrgent: boolean
+
+  position: TaskPosition
+  isCompleted: boolean
+
+  createdAt: string
+  updatedAt: string
+  completedAt?: string
+}
+```
+
+### Data Validation
+
+The application validates both user input and stored data.
+
+Validation includes:
+
+- Required task titles
+- Maximum title length of 100 characters
+- Maximum description length of 500 characters
+- Valid deadline format
+- Boolean priority labels
+- Valid task positions
+- Valid task identifiers
+- Valid timestamps
+- Consistent completion metadata
+- Unique task identifiers in stored task collections
+
+Optional deadlines may represent past or future dates.
 
 ---
 
@@ -194,33 +436,90 @@ being accepted by the relevant application workflows.
 
 ```text
 priora/
+├── docs/
+│   ├── PRIORA_Project_Report_EN.docx
+│   └── screenshots/
+│       ├── 01-dashboard-light.png
+│       ├── 02-dashboard-dark.png
+│       ├── 03-empty-dashboard.png
+│       ├── 04-create-task.png
+│       ├── 05-edit-task.png
+│       ├── 06-completed-tasks.png
+│       ├── 07-storage-error.png
+│       └── 08-lighthouse-results.png
+│
 ├── public/
 │   ├── favicon.svg
 │   └── robots.txt
+│
 ├── src/
 │   ├── components/
 │   │   ├── dnd/
+│   │   │   ├── DraggableTaskCard.tsx
+│   │   │   └── TaskDragProvider.tsx
 │   │   ├── layout/
+│   │   │   ├── Header.tsx
+│   │   │   └── ThemeToggle.tsx
 │   │   ├── matrix/
+│   │   │   ├── PriorityMatrix.tsx
+│   │   │   └── Quadrant.tsx
 │   │   ├── tasks/
+│   │   │   ├── CompletedTasks.tsx
+│   │   │   ├── DeadlineIndicator.tsx
+│   │   │   ├── TaskActions.tsx
+│   │   │   ├── TaskCard.tsx
+│   │   │   ├── TaskForm.tsx
+│   │   │   ├── TaskInbox.tsx
+│   │   │   ├── TaskLabels.tsx
+│   │   │   └── TaskModal.tsx
 │   │   └── ui/
+│   │       ├── Modal.tsx
+│   │       ├── StorageErrorBanner.tsx
+│   │       └── Toast.tsx
+│   │
 │   ├── constants/
+│   │   ├── quadrants.ts
+│   │   └── timing.ts
+│   │
 │   ├── hooks/
+│   │   ├── useTasks.ts
+│   │   ├── useTheme.ts
+│   │   ├── useToast.ts
+│   │   └── useUndoTimeout.ts
+│   │
 │   ├── interfaces/
+│   │   ├── storage.ts
+│   │   └── task.ts
+│   │
 │   ├── pages/
 │   │   └── Dashboard.tsx
+│   │
 │   ├── reducers/
 │   │   └── taskReducer.ts
+│   │
 │   ├── services/
 │   │   └── taskStorage.ts
+│   │
 │   ├── tests/
+│   │
 │   ├── utils/
+│   │   ├── dateUtils.ts
+│   │   ├── dragUtils.ts
+│   │   ├── taskRecovery.ts
+│   │   ├── taskSchema.ts
+│   │   ├── taskStateInitializer.ts
+│   │   └── validation.ts
+│   │
 │   ├── App.tsx
 │   ├── index.css
 │   └── main.tsx
+│
+├── .gitignore
+├── eslint.config.js
 ├── index.html
 ├── package.json
 ├── package-lock.json
+├── tsconfig.json
 ├── vite.config.ts
 └── README.md
 ```
@@ -229,15 +528,17 @@ priora/
 
 | Directory | Responsibility |
 | --- | --- |
-| components | Reusable UI components |
-| constants | Quadrant definitions and timing configuration |
-| hooks | Application logic and reusable React hooks |
-| interfaces | TypeScript data models and type definitions |
+| components | Reusable user interface components |
+| constants | Priority categories and timing configuration |
+| hooks | Reusable application logic |
+| interfaces | TypeScript data models |
 | pages | Page-level layout and composition |
-| reducers | Predictable task state transitions |
+| reducers | Predictable state transitions |
 | services | Browser storage operations |
-| tests | Automated component and integration tests |
+| tests | Automated software testing |
 | utils | Validation, recovery, date and movement utilities |
+| docs | Project reports and screenshots |
+| public | Static application assets |
 
 ---
 
@@ -247,20 +548,26 @@ priora/
 
 - Node.js
 - npm
+- Git
 
-The development environment was verified using
-Node.js 24.1.0 and npm 11.3.0.
+The development environment was verified using:
+
+| Tool | Version |
+| --- | --- |
+| Node.js | 24.1.0 |
+| npm | 11.3.0 |
+| Git | 2.56.1 |
 
 ### Installation
 
-After obtaining the project source code, navigate to
-the project directory and install the dependencies.
+After obtaining the project source code, navigate
+to the project directory and install the dependencies.
 
 ```bash
 npm ci
 ```
 
-### Development Server
+### Start Development Server
 
 ```bash
 npm run dev
@@ -268,7 +575,7 @@ npm run dev
 
 Open the local URL displayed in the terminal.
 
-The default development address is:
+Default development address:
 
 http://localhost:5173
 
@@ -280,15 +587,19 @@ npm run build
 
 The production output is generated in the `dist` directory.
 
-### Production Preview
+### Preview Production Build
 
 ```bash
 npm run preview
 ```
 
-The default preview address is:
+Default preview address:
 
 http://localhost:4173
+
+No backend server, database configuration, API keys,
+or environment variables are required for the current
+frontend version.
 
 ---
 
@@ -302,15 +613,18 @@ http://localhost:4173
 | npm run lint | Run ESLint |
 | npm run test | Run automated tests |
 | npm run test:watch | Run tests in watch mode |
-| npm run test:coverage | Generate a coverage report |
+| npm run test:coverage | Generate a code coverage report |
 
 ---
 
 ## Testing and Code Quality
 
 PRIORA includes an automated testing suite covering
-application logic, components, state transitions,
-data persistence, and error handling.
+application logic, user interface components,
+state transitions, data persistence, and error handling.
+
+Testing was performed throughout the development process
+to verify application behavior and detect regressions.
 
 ### Test Results
 
@@ -319,28 +633,34 @@ Verified on December 10, 2026.
 | Metric | Result |
 | --- | --- |
 | Test Files | 31 |
-| Total Tests | 294 |
+| Total Automated Tests | 294 |
 | Passed Tests | 294 |
 | Failed Tests | 0 |
+| Test Success Rate | 100% |
 | Final Manual Acceptance Checks | 8 / 8 |
 | Production Build | Passed |
-| ESLint | Passed |
+| ESLint Errors | 0 |
+| ESLint Warnings | 0 |
 
 ### Code Coverage
 
-| Coverage Metric | Result |
-| --- | ---: |
-| Statements | 97.75% |
-| Branches | 91.97% |
-| Functions | 99.09% |
-| Lines | 97.74% |
+| Coverage Metric | Target | Result |
+| --- | ---: | ---: |
+| Statements | 90% | 97.75% |
+| Branches | 85% | 91.97% |
+| Functions | 90% | 99.09% |
+| Lines | 90% | 97.74% |
 
-### Testing Scope
+All measured coverage metrics exceeded the defined
+project targets.
+
+### Automated Testing Scope
 
 - Task reducer operations
 - Task input validation
 - Runtime schema validation
 - UI component rendering
+- Application-level integration
 - Task movement
 - Priority label independence
 - Deadline calculations
@@ -349,10 +669,28 @@ Verified on December 10, 2026.
 - LocalStorage persistence
 - Corrupted data recovery
 - Storage failure handling
+- Backup failure protection
 - Retry and recovery mechanisms
-- Application-level integration
 
-### Run the Test Suite
+### Manual Verification
+
+| Test Category | Result |
+| --- | --- |
+| Desktop Drag and Drop | 15 / 15 |
+| Undo Mechanism | 10 / 10 |
+| Layout and Scroll | 6 / 6 |
+| Action Discoverability | 7 / 7 |
+| Modal Focus Management | 8 / 8 |
+| Keyboard Accessibility | 9 / 9 |
+| Measured Dashboard Button Sizes | 31 / 31 |
+| Final Production Acceptance | 8 / 8 |
+
+Manual verification also confirmed that a simulated
+storage save failure displays an error notification,
+preserves the current task state, and allows successful
+recovery through the retry mechanism.
+
+### Run Automated Tests
 
 ```bash
 npm run test
@@ -364,16 +702,27 @@ npm run test
 npm run test:coverage
 ```
 
-The coverage report can be viewed at:
+The HTML coverage report is available at:
 
 `coverage/index.html`
+
+### Run Static Code Analysis
+
+```bash
+npm run lint
+```
 
 ---
 
 ## Lighthouse Results
 
 The application was evaluated using Chrome Lighthouse
-against the local production preview.
+against the local desktop production preview.
+
+![PRIORA Lighthouse Results](docs/screenshots/08-lighthouse-results.png)
+
+*Chrome Lighthouse — Local desktop production preview,
+December 10, 2026.*
 
 | Category | Score |
 | --- | ---: |
@@ -391,7 +740,10 @@ against the local production preview.
 | HTML | 0.66 kB | 0.39 kB |
 | Total | 376.36 kB | 116.79 kB |
 
-These results represent a local desktop measurement
+These bundle measurements refer to the generated HTML,
+JavaScript, and CSS assets reported by Vite.
+
+Lighthouse results represent a local desktop measurement
 of the empty dashboard.
 
 They do not guarantee identical performance across
@@ -409,7 +761,7 @@ constitute full WCAG compliance.
 Important and Urgent labels are intentionally independent
 from matrix placement.
 
-Changing a label does not automatically move a task.
+Changing a priority label does not automatically move a task.
 
 Similarly, moving a task between categories does not
 automatically modify its priority labels.
@@ -419,7 +771,8 @@ organization preferences.
 
 ### Local-First Storage
 
-The current version operates without a backend or database.
+The current version operates without a backend or
+external database.
 
 Task data is stored locally in the user's browser.
 
@@ -428,11 +781,20 @@ task management without server-side operations.
 
 ### Predictable State Transitions
 
-The useReducer architecture separates task state
+The `useReducer` architecture separates task state
 transitions from presentation components.
 
 This makes application behavior easier to test,
 understand, and maintain.
+
+### Runtime Data Validation
+
+TypeScript provides compile-time type safety, while
+runtime validation protects the application from
+unexpected or malformed stored data.
+
+The two mechanisms address different categories of
+software reliability problems.
 
 ### Non-Destructive Error Handling
 
@@ -445,17 +807,59 @@ the existing storage content.
 Storage failures are communicated through a persistent
 error banner rather than being silently ignored.
 
+### Undo Instead of Delete Confirmation
+
+PRIORA allows users to undo their most recent deletion
+within an eight-second interval.
+
+This provides a recovery opportunity without interrupting
+every deletion operation with a confirmation dialog.
+
+### Independent Scrolling
+
+Desktop task containers use independent scrolling to
+prevent growing task collections from continuously
+expanding the matrix layout.
+
+This helps preserve the visual structure of the dashboard
+as additional tasks are created.
+
 ### Visual Identity
 
 PRIORA uses a warm, muted color palette inspired by
 personal journals and mindful productivity.
 
 The interface is designed to minimize visual noise
-while maintaining clear information hierarchy.
+while maintaining a clear information hierarchy.
+
+The design supports both Light and Dark Mode through
+shared CSS theme variables.
+
+### Accessibility
+
+Accessibility considerations include:
+
+- Semantic HTML elements
+- Accessible form labels
+- Descriptive button labels
+- Visible keyboard focus indicators
+- Keyboard navigation
+- Keyboard-based task movement
+- Native dialog-based modal behavior
+- Initial focus management
+- Accessible alert semantics
+- Improved form and text contrast
+
+These improvements were implemented and partially verified
+through automated and manual testing.
 
 ---
 
 ## Known Limitations
+
+The current application is an independent frontend MVP.
+
+Its known limitations include:
 
 - Data is stored in the current browser and origin.
 - Browser data removal may result in task data loss.
@@ -466,9 +870,13 @@ while maintaining clear information hierarchy.
 - Initial storage read failures do not have a dedicated
   user-facing error notification.
 - Only the most recent deletion can be undone.
+- Deadline indicators are recalculated during rendering;
+  there is no dedicated midnight refresh mechanism.
 - Mobile touch-based drag and drop has not been fully verified.
-- Comprehensive responsive and screen reader testing
-  has been deferred.
+- Comprehensive responsive testing has been deferred.
+- Screen reader testing has been deferred.
+- Interaction target verification does not cover every
+  modal and temporary notification control.
 - Automated browser-level end-to-end testing
   has not been implemented.
 
@@ -479,24 +887,72 @@ while maintaining clear information hierarchy.
 Potential extensions include:
 
 - DIVILAB backend integration
-- User authentication
+- User authentication and authorization
 - Cloud-based task persistence
 - Cross-device synchronization
+- Multiple browser tab synchronization
 - Task search and filtering
 - Data import and export
+- Task statistics and productivity insights
 - Alternative task movement controls
 - Improved mobile interaction support
 - Expanded accessibility verification
 - Browser-level end-to-end testing
+- Continuous integration workflows
+
+These features represent possible future development
+directions and are not part of the current implementation.
+
+---
+
+## Project Documentation
+
+The comprehensive project report provides detailed
+information about the complete software development process.
+
+It includes:
+
+- Project overview and problem statement
+- Project objectives
+- Functional and non-functional requirements
+- Technology selection
+- Software architecture
+- Data model and state management
+- Implementation details
+- User interface design
+- Application screenshots
+- Software testing and quality assurance
+- Performance evaluation
+- Technical limitations
+- Future development opportunities
+
+### Full Project Report
+
+[Download the Full Project Report — English (DOCX)](docs/PRIORA_Project_Report_EN.docx)
 
 ---
 
 ## Project Status
 
+| Development Phase | Status |
+| --- | --- |
+| Product Definition | Completed |
+| Requirement Analysis | Completed |
+| UI/UX Design | Completed |
+| Software Architecture | Completed |
+| Environment Setup | Completed |
+| Core Development | Completed |
+| Matrix & Drag and Drop | Completed within desktop scope |
+| Persistence & Validation | Completed |
+| Testing | Completed within agreed scope |
+| Documentation | Prepared |
+| GitHub & Deployment | Pending |
+
 The core frontend MVP and its scoped testing phase
 are complete.
 
-Documentation and public deployment are in progress.
+The application is prepared for public repository
+publication and production deployment.
 
 ---
 
@@ -506,6 +962,13 @@ Documentation and public deployment are in progress.
 
 Computer Engineer
 
+Project Design, Software Architecture, Frontend Development,
+Testing and Documentation.
+
 ---
 
-PRIORA — Make space for what matters.
+<p align="center">
+  <strong>PRIORA</strong>
+  <br/>
+  <em>Make space for what matters.</em>
+</p>
