@@ -2,47 +2,65 @@
 import { useState } from 'react'
 
 import { useTheme } from './hooks/useTheme'
+import { useTasks } from './hooks/useTasks'
+
 import { Header } from './components/layout/Header'
+import { TaskModal } from './components/tasks/TaskModal'
 import { Dashboard } from './pages/Dashboard'
+
+import type { Task } from './interfaces/task'
 
 function App() {
   const { theme, toggleTheme } = useTheme()
+  const taskManager = useTasks()
 
   const [isTaskModalOpen, setIsTaskModalOpen] =
     useState(false)
+
+  const [editingTask, setEditingTask] =
+    useState<Task | undefined>(undefined)
+
+  function openNewTaskModal() {
+    setEditingTask(undefined)
+    setIsTaskModalOpen(true)
+  }
+
+  function openEditTaskModal(task: Task) {
+    setEditingTask(task)
+    setIsTaskModalOpen(true)
+  }
+
+  function closeTaskModal() {
+    setIsTaskModalOpen(false)
+    setEditingTask(undefined)
+  }
 
   return (
     <div className="min-h-screen">
       <Header
         theme={theme}
         onToggleTheme={toggleTheme}
-        onNewTask={() => setIsTaskModalOpen(true)}
+        onNewTask={openNewTaskModal}
       />
 
-      <Dashboard />
+      <Dashboard
+        tasks={taskManager.getTasksByPosition('inbox')}
+        onEditTask={openEditTaskModal}
+      />
 
       {isTaskModalOpen && (
-        <div
-          className="mx-auto max-w-7xl px-6"
-        >
-          <div
-            className="rounded-xl border p-4"
-            style={{
-              backgroundColor: 'var(--color-surface)',
-              borderColor: 'var(--color-border)',
-            }}
-          >
-            <p>Task creation form coming soon.</p>
-
-            <button
-              type="button"
-              className="mt-3 underline"
-              onClick={() => setIsTaskModalOpen(false)}
-            >
-              Close
-            </button>
-          </div>
-        </div>
+        <TaskModal
+          task={editingTask}
+          onClose={closeTaskModal}
+          onSubmit={(input) =>
+            editingTask
+              ? taskManager.updateTask(
+                  editingTask.id,
+                  input
+                )
+              : taskManager.addTask(input)
+          }
+        />
       )}
     </div>
   )

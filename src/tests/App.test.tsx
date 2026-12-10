@@ -1,5 +1,6 @@
 
 import { describe, it, expect } from 'vitest'
+
 import {
   render,
   screen,
@@ -7,6 +8,31 @@ import {
 } from '@testing-library/react'
 
 import App from '../App'
+
+function openNewTask() {
+  fireEvent.click(
+    screen.getByRole('button', {
+      name: 'New Task',
+    })
+  )
+}
+
+function createTask(title: string) {
+  openNewTask()
+
+  fireEvent.change(
+    screen.getByLabelText('Task title *'),
+    {
+      target: { value: title },
+    }
+  )
+
+  fireEvent.click(
+    screen.getByRole('button', {
+      name: 'Create Task',
+    })
+  )
+}
 
 describe('PRIORA Application', () => {
   it('renders the application title', () => {
@@ -47,37 +73,31 @@ describe('PRIORA Application', () => {
     ).toBeInTheDocument()
   })
 
-  it('opens the task creation area', () => {
+  it('opens the task creation modal', () => {
     render(<App />)
 
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: 'New Task',
-      })
-    )
+    openNewTask()
 
     expect(
-      screen.getByText('Task creation form coming soon.')
+      screen.getByRole('dialog', {
+        name: 'New Task',
+      })
     ).toBeInTheDocument()
   })
 
-  it('closes the task creation area', () => {
+  it('closes the modal when Cancel is clicked', () => {
     render(<App />)
 
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: 'New Task',
-      })
-    )
+    openNewTask()
 
     fireEvent.click(
       screen.getByRole('button', {
-        name: 'Close',
+        name: 'Cancel',
       })
     )
 
     expect(
-      screen.queryByText('Task creation form coming soon.')
+      screen.queryByRole('dialog')
     ).not.toBeInTheDocument()
   })
 
@@ -93,5 +113,84 @@ describe('PRIORA Application', () => {
     expect(
       document.documentElement.dataset.theme
     ).toBe('dark')
+  })
+
+  it('rejects a task with an empty title', () => {
+    render(<App />)
+
+    openNewTask()
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Create Task',
+      })
+    )
+
+    expect(
+      screen.getByText('Task title is required.')
+    ).toBeInTheDocument()
+
+    expect(
+      screen.getByRole('dialog')
+    ).toBeInTheDocument()
+  })
+
+  it('creates a new task and displays it in Inbox', () => {
+    render(<App />)
+
+    createTask('Prepare project report')
+
+    expect(
+      screen.getByRole('heading', {
+        name: 'Prepare project report',
+      })
+    ).toBeInTheDocument()
+
+    expect(
+      screen.queryByRole('dialog')
+    ).not.toBeInTheDocument()
+  })
+
+  it('edits an existing task', () => {
+    render(<App />)
+
+    createTask('Prepare project report')
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Edit Prepare project report',
+      })
+    )
+
+    expect(
+      screen.getByLabelText('Task title *')
+    ).toHaveValue('Prepare project report')
+
+    fireEvent.change(
+      screen.getByLabelText('Task title *'),
+      {
+        target: {
+          value: 'Updated project report',
+        },
+      }
+    )
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Save Changes',
+      })
+    )
+
+    expect(
+      screen.getByRole('heading', {
+        name: 'Updated project report',
+      })
+    ).toBeInTheDocument()
+
+    expect(
+      screen.queryByRole('heading', {
+        name: 'Prepare project report',
+      })
+    ).not.toBeInTheDocument()
   })
 })
