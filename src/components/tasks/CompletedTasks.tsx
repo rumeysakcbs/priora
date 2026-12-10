@@ -91,7 +91,7 @@ export function CompletedTasks({
             No completed tasks yet.
           </p>
         ) : (
-          <div className="mt-4 space-y-3">
+          <div className="space-y-3 max-h-72 overflow-y-auto pr-1 custom-scrollbar">
             {tasks.map((task) => (
               <article
                 key={task.id}

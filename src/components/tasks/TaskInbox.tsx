@@ -23,26 +23,31 @@ export function TaskInbox({
   onToggleImportant,
   onToggleUrgent,
 }: TaskInboxProps) {
-    const { ref, isDropTarget } = useDroppable({
-        id: 'inbox',
-    })
+  const { ref, isDropTarget } = useDroppable({
+    id: 'inbox',
+  })
+
   return (
     <section
       ref={ref}
       data-drop-target={isDropTarget}
       aria-label="Task Inbox"
-      className="min-w-0 rounded-2xl border p-5"
+      className="flex min-h-0 min-w-0 flex-col
+                 rounded-2xl border p-5
+                 lg:h-[calc(clamp(260px,35dvh,380px)*2+1rem)]"
       style={{
         backgroundColor: 'var(--color-background)',
         borderColor: 'var(--color-border)',
         outline: isDropTarget
-            ? '2px solid var(--color-accent)'
-             : 'none',
-            outlineOffset: '2px',
+          ? '2px solid var(--color-accent)'
+          : 'none',
+        outlineOffset: '2px',
       }}
     >
-      <div className="mb-2 flex items-center
-                      justify-between gap-3">
+      <div
+        className="mb-2 flex shrink-0 items-center
+                   justify-between gap-3"
+      >
         <div className="flex items-center gap-2">
           <Inbox size={20} aria-hidden="true" />
 
@@ -64,7 +69,7 @@ export function TaskInbox({
       </div>
 
       <p
-        className="mb-5 text-xs"
+        className="mb-5 shrink-0 text-xs"
         style={{
           color: 'var(--color-text-secondary)',
         }}
@@ -74,7 +79,7 @@ export function TaskInbox({
 
       {tasks.length === 0 ? (
         <div
-          className="flex min-h-44 flex-col
+          className="flex min-h-36 flex-col
                      items-center justify-center
                      gap-3 rounded-xl border
                      border-dashed p-5 text-center"
@@ -91,8 +96,8 @@ export function TaskInbox({
 
           <p className="text-sm font-medium">
             {isDropTarget
-                ? 'Drop task here.'
-                : 'Your inbox is empty.'}
+              ? 'Drop task here.'
+              : 'Your inbox is empty.'}
           </p>
 
           <p className="text-xs">
@@ -100,7 +105,11 @@ export function TaskInbox({
           </p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div
+          className="flex min-h-0 flex-1 flex-col
+                     gap-3 lg:overflow-y-auto lg:pr-1
+                     custom-scrollbar"
+        >
           {tasks.map((task) => (
             <DraggableTaskCard
               key={task.id}
@@ -117,6 +126,3 @@ export function TaskInbox({
     </section>
   )
 }
-
-
-

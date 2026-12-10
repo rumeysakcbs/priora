@@ -34,9 +34,9 @@ export function Quadrant({
       ref={ref}
       data-drop-target={isDropTarget}
       aria-label={config.title}
-      className="flex min-h-64 min-w-0
-                 flex-col rounded-2xl p-5
-                 transition-colors duration-150"
+      className="flex h-auto min-h-56 min-w-0 flex-col 
+                rounded-2xl p-4 transition-colors 
+                duration-150 lg:h-[clamp(260px,35dvh,380px)]"
       style={{
         backgroundColor: config.color,
         outline: isDropTarget
@@ -99,7 +99,9 @@ export function Quadrant({
           </p>
         </div>
       ) : (
-        <div className="mt-5 space-y-3">
+        <div className="mt-5 flex min-h-0 flex-1 flex-col
+                  gap-3 lg:overflow-y-auto lg:pr-1
+                  custom-scrollbar">
           {tasks.map((task) => (
             <DraggableTaskCard
               key={task.id}
@@ -109,6 +111,7 @@ export function Quadrant({
               onComplete={onCompleteTask}
               onToggleImportant={onToggleImportant}
               onToggleUrgent={onToggleUrgent}
+              
             />
           ))}
         </div>

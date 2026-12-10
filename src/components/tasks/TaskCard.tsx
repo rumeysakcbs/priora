@@ -29,15 +29,16 @@ export function TaskCard({
 }: TaskCardProps) {
   return (
     <article
-      className="min-w-0 space-y-3
-                 rounded-xl border p-4 shadow-sm
+      className="min-w-0 space-y-2
+                 rounded-xl border p-3 shadow-sm
                  transition-shadow hover:shadow-md"
       style={{
         backgroundColor: 'var(--color-surface)',
         borderColor: 'var(--color-border)',
       }}
     >
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-2">
+
         <button
           type="button"
           aria-label={`Complete ${task.title}`}
@@ -53,21 +54,18 @@ export function TaskCard({
         </button>
 
         <div className="min-w-0 flex-1">
-            <div className="flex items-start justify-between gap-2">
-                <h4 className="break-words font-medium">
-                    {task.title}
-            
-                </h4>
-
-                {dragHandle}
-                </div>
-                    
-
+          <h4
+            className="break-words font-medium
+                       leading-tight"
+          >
+            {task.title}
+          </h4>
 
           {task.description && (
             <p
-              className="mt-2 whitespace-pre-wrap
-                         break-words text-sm"
+              className="mt-1 whitespace-pre-wrap
+                         break-words text-sm
+                         leading-snug"
               style={{
                 color: 'var(--color-text-secondary)',
               }}
@@ -76,6 +74,9 @@ export function TaskCard({
             </p>
           )}
         </div>
+
+        {dragHandle}
+
       </div>
 
       <TaskLabels
