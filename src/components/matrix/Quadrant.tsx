@@ -1,0 +1,106 @@
+
+import { TaskCard } from '../tasks/TaskCard'
+
+import type { Task } from '../../interfaces/task'
+
+import type {
+  QuadrantConfig,
+} from '../../constants/quadrants'
+
+interface QuadrantProps {
+  config: QuadrantConfig
+  tasks: Task[]
+  onEditTask: (task: Task) => void
+  onDeleteTask: (id: string) => void
+  onCompleteTask: (id: string) => void
+  onToggleImportant: (id: string) => void
+  onToggleUrgent: (id: string) => void
+}
+
+export function Quadrant({
+  config,
+  tasks,
+  onEditTask,
+  onDeleteTask,
+  onCompleteTask,
+  onToggleImportant,
+  onToggleUrgent,
+}: QuadrantProps) {
+  return (
+    <section
+      aria-label={config.title}
+      className="flex min-h-64 min-w-0
+                 flex-col rounded-2xl p-5"
+      style={{
+        backgroundColor: config.color,
+      }}
+    >
+      <div className="flex items-center justify-between">
+        <span
+          className="text-xs font-medium"
+          style={{
+            color: 'var(--color-text-secondary)',
+          }}
+        >
+          0{config.id.slice(1)}
+        </span>
+
+        <span
+          className="text-xs"
+          style={{
+            color: 'var(--color-text-secondary)',
+          }}
+        >
+          {tasks.length}{' '}
+          {tasks.length === 1 ? 'task' : 'tasks'}
+        </span>
+      </div>
+
+      <h3 className="mt-3 text-lg font-semibold">
+        {config.title}
+      </h3>
+
+      <p
+        className="mt-1 text-xs"
+        style={{
+          color: 'var(--color-text-secondary)',
+        }}
+      >
+        {config.description}
+      </p>
+
+      {tasks.length === 0 ? (
+        <div
+          className="mt-5 flex min-h-32 flex-1
+                     items-center justify-center
+                     rounded-xl border
+                     border-dashed p-4"
+          style={{
+            borderColor:
+              'var(--color-text-secondary)',
+            color:
+              'var(--color-text-secondary)',
+          }}
+        >
+          <p className="text-center text-sm">
+            No tasks yet.
+          </p>
+        </div>
+      ) : (
+        <div className="mt-5 space-y-3">
+          {tasks.map((task) => (
+            <TaskCard
+              key={task.id}
+              task={task}
+              onEdit={onEditTask}
+              onDelete={onDeleteTask}
+              onComplete={onCompleteTask}
+              onToggleImportant={onToggleImportant}
+              onToggleUrgent={onToggleUrgent}
+            />
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}
