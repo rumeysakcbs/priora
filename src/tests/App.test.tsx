@@ -419,3 +419,54 @@ describe('Completed Tasks Integration', () => {
   })
 })
 
+
+describe('Dashboard Integration', () => {
+  it('renders the three main dashboard regions', () => {
+    render(<App />)
+
+    expect(
+      screen.getByRole('region', {
+        name: 'Task Inbox',
+      })
+    ).toBeInTheDocument()
+
+    expect(
+      screen.getByRole('region', {
+        name: 'Priority Matrix',
+      })
+    ).toBeInTheDocument()
+
+    expect(
+      screen.getByRole('region', {
+        name: 'Completed Tasks',
+      })
+    ).toBeInTheDocument()
+  })
+
+  it('creates new tasks in Inbox', () => {
+    render(<App />)
+
+    createTask('Prepare report')
+
+    const inbox = screen.getByRole('region', {
+      name: 'Task Inbox',
+    })
+
+    const matrix = screen.getByRole('region', {
+      name: 'Priority Matrix',
+    })
+
+    expect(
+      within(inbox).getByRole('heading', {
+        name: 'Prepare report',
+      })
+    ).toBeVisible()
+
+    expect(
+      within(matrix).queryByRole('heading', {
+        name: 'Prepare report',
+      })
+    ).not.toBeInTheDocument()
+  })
+})
+

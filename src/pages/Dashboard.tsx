@@ -1,6 +1,7 @@
 
 import { TaskInbox } from '../components/tasks/TaskInbox'
 import { CompletedTasks } from '../components/tasks/CompletedTasks'
+import { MatrixLayout } from '../components/matrix/MatrixLayout'
 
 import type { Task } from '../interfaces/task'
 
@@ -26,21 +27,28 @@ export function Dashboard({
   onToggleUrgent,
 }: DashboardProps) {
   return (
-    <main className="mx-auto max-w-7xl px-6 py-8">
-      <h2 className="text-2xl font-semibold">
-        Your priorities
-      </h2>
+    <main className="mx-auto max-w-7xl
+                     px-4 py-8 sm:px-6">
 
-      <p
-        className="mt-2 text-sm"
-        style={{
-          color: 'var(--color-text-secondary)',
-        }}
+      <div className="mb-8">
+        <h2 className="text-2xl font-semibold">
+          Your priorities
+        </h2>
+
+        <p
+          className="mt-2 text-sm"
+          style={{
+            color: 'var(--color-text-secondary)',
+          }}
+        >
+          Organize your tasks and focus on what matters.
+        </p>
+      </div>
+
+      <div
+        className="grid grid-cols-1 items-start
+                   gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)]"
       >
-        Organize your tasks and focus on what matters.
-      </p>
-
-      <div className="mt-8 max-w-md">
         <TaskInbox
           tasks={tasks}
           onEditTask={onEditTask}
@@ -49,6 +57,8 @@ export function Dashboard({
           onToggleImportant={onToggleImportant}
           onToggleUrgent={onToggleUrgent}
         />
+
+        <MatrixLayout />
       </div>
 
       <div className="mt-8">
@@ -58,6 +68,17 @@ export function Dashboard({
           onDeleteTask={onDeleteTask}
         />
       </div>
+
+      <footer
+        className="mt-10 border-t py-5
+                   text-center text-xs"
+        style={{
+          borderColor: 'var(--color-border)',
+          color: 'var(--color-text-secondary)',
+        }}
+      >
+        PRIORA — Make space for what matters.
+      </footer>
     </main>
   )
 }
