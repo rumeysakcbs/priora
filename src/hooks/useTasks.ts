@@ -1,4 +1,10 @@
-import { useReducer, useEffect, useRef } from 'react'
+import {
+  useReducer,
+  useEffect,
+  useRef,
+  useCallback,
+} from 'react'
+import { useUndoTimeout } from './useUndoTimeout'
 import {
   saveTasks,
   loadStoredTasks,
@@ -124,11 +130,16 @@ useEffect(() => {
     })
   }
 
-  function clearDeletedTask() {
-    dispatch({
-      type: 'CLEAR_DELETED_TASK',
-    })
-  }
+  const clearDeletedTask = useCallback(() => {
+  dispatch({
+    type: 'CLEAR_DELETED_TASK',
+  })
+}, [dispatch])
+  
+  useUndoTimeout(
+  state.lastDeletedTask,
+  clearDeletedTask
+)
 
   function moveTask(id: string, position: TaskPosition) {
     dispatch({
