@@ -32,6 +32,10 @@ export function DraggableTaskCard(
       style={{
         opacity: isDragging ? 0.65 : 1,
         zIndex: isDragging ? 50 : undefined,
+        boxShadow: isDragging
+            ? '0 12px 28px rgba(0, 0, 0, 0.15)'
+            : undefined,
+
       }}
     >
       <TaskCard

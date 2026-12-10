@@ -35,9 +35,14 @@ export function Quadrant({
       data-drop-target={isDropTarget}
       aria-label={config.title}
       className="flex min-h-64 min-w-0
-                 flex-col rounded-2xl p-5"
+                 flex-col rounded-2xl p-5
+                 transition-colors duration-150"
       style={{
         backgroundColor: config.color,
+        outline: isDropTarget
+            ? '2px solid var(--color-accent)'
+            : 'none',
+    outlineOffset: '2px',
       }}
     >
       <div className="flex items-center justify-between">
@@ -88,7 +93,9 @@ export function Quadrant({
           }}
         >
           <p className="text-center text-sm">
-            No tasks yet.
+            {isDropTarget
+                ? 'Drop task here.'
+                : 'No tasks yet.'}
           </p>
         </div>
       ) : (

@@ -90,7 +90,9 @@ export function TaskInbox({
           />
 
           <p className="text-sm font-medium">
-            Your inbox is empty.
+            {isDropTarget
+                ? 'Drop task here.'
+                : 'Your inbox is empty.'}
           </p>
 
           <p className="text-xs">
