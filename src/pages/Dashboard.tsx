@@ -1,7 +1,5 @@
 
-import { Inbox } from 'lucide-react'
-
-import { TaskCard } from '../components/tasks/TaskCard'
+import { TaskInbox } from '../components/tasks/TaskInbox'
 
 import type { Task } from '../interfaces/task'
 
@@ -37,57 +35,16 @@ export function Dashboard({
         Organize your tasks and focus on what matters.
       </p>
 
-      <section
-        className="mt-8 max-w-md rounded-2xl border p-5"
-        style={{
-          backgroundColor: 'var(--color-background)',
-          borderColor: 'var(--color-border)',
-        }}
-      >
-        <div className="mb-4 flex items-center
-                        justify-between">
-          <div className="flex items-center gap-2">
-            <Inbox size={20} aria-hidden="true" />
-
-            <h3 className="font-semibold">Inbox</h3>
-          </div>
-
-          <span
-            className="text-sm"
-            style={{
-              color: 'var(--color-text-secondary)',
-            }}
-          >
-            {tasks.length}{' '}
-            {tasks.length === 1 ? 'task' : 'tasks'}
-          </span>
-        </div>
-
-        {tasks.length === 0 && (
-          <p
-            className="py-6 text-center text-sm"
-            style={{
-              color: 'var(--color-text-secondary)',
-            }}
-          >
-            Your inbox is empty.
-          </p>
-        )}
-
-        <div className="space-y-3">
-          {tasks.map((task) => (
-            <TaskCard
-              key={task.id}
-              task={task}
-              onEdit={onEditTask}
-              onDelete={onDeleteTask}
-              onComplete={onCompleteTask}
-              onToggleImportant={onToggleImportant}
-              onToggleUrgent={onToggleUrgent}
-            />
-          ))}
-        </div>
-      </section>
+      <div className="mt-8 max-w-md">
+        <TaskInbox
+          tasks={tasks}
+          onEditTask={onEditTask}
+          onDeleteTask={onDeleteTask}
+          onCompleteTask={onCompleteTask}
+          onToggleImportant={onToggleImportant}
+          onToggleUrgent={onToggleUrgent}
+        />
+      </div>
     </main>
   )
 }
