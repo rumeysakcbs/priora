@@ -1,9 +1,22 @@
+
+import { useTheme } from './hooks/useTheme'
+import { ThemeToggle } from './components/layout/ThemeToggle'
+
 function App() {
+  const { theme, toggleTheme } = useTheme()
+
   return (
     <main
-      className="flex min-h-screen items-center
-                 justify-center p-6"
+      className="relative flex min-h-screen
+                 items-center justify-center p-6"
     >
+      <div className="absolute right-6 top-6">
+        <ThemeToggle
+          theme={theme}
+          onToggle={toggleTheme}
+        />
+      </div>
+
       <section
         className="rounded-2xl border p-10
                    text-center shadow-sm"
