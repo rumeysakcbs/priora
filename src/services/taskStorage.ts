@@ -33,3 +33,27 @@ export function loadStoredTasks(): unknown {
     return null
   }
 }
+
+export const TASK_BACKUP_KEY =
+  'priora.tasks.backup.v1'
+
+export function backupCorruptedTasks(): boolean {
+  try {
+    const rawData = localStorage.getItem(
+      TASK_STORAGE_KEY
+    )
+
+    if (rawData === null) {
+      return false
+    }
+
+    localStorage.setItem(
+      TASK_BACKUP_KEY,
+      rawData
+    )
+
+    return true
+  } catch {
+    return false
+  }
+}

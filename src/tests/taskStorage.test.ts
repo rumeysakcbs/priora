@@ -12,6 +12,8 @@ import {
   TASK_STORAGE_KEY,
   saveTasks,
   loadStoredTasks,
+  TASK_BACKUP_KEY,
+  backupCorruptedTasks,
 } from '../services/taskStorage'
 
 import type { Task } from '../interfaces/task'
@@ -132,5 +134,69 @@ describe('Task Storage Service', () => {
     })
 
     expect(loadStoredTasks()).toBeNull()
+  })
+})
+
+
+describe('Corrupted Task Backup', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    localStorage.clear()
+  })
+
+  it('backs up corrupted raw data', () => {
+    localStorage.setItem(
+      TASK_STORAGE_KEY,
+      'invalid-json'
+    )
+
+    expect(
+      backupCorruptedTasks()
+    ).toBe(true)
+
+    expect(
+      localStorage.getItem(TASK_BACKUP_KEY)
+    ).toBe('invalid-json')
+  })
+
+  it('preserves the original storage entry', () => {
+    localStorage.setItem(
+      TASK_STORAGE_KEY,
+      'invalid-json'
+    )
+
+    backupCorruptedTasks()
+
+    expect(
+      localStorage.getItem(TASK_STORAGE_KEY)
+    ).toBe('invalid-json')
+  })
+
+  it('returns false when there is no data', () => {
+    expect(
+      backupCorruptedTasks()
+    ).toBe(false)
+  })
+
+  it('handles backup write failures', () => {
+    localStorage.setItem(
+      TASK_STORAGE_KEY,
+      'invalid-json'
+    )
+
+    vi.spyOn(
+      Storage.prototype,
+      'setItem'
+    ).mockImplementation(() => {
+      throw new Error('Backup failed')
+    })
+
+    expect(
+      backupCorruptedTasks()
+    ).toBe(false)
   })
 })

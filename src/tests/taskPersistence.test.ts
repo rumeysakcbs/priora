@@ -18,6 +18,7 @@ import { useTasks } from '../hooks/useTasks'
 
 import {
   TASK_STORAGE_KEY,
+  TASK_BACKUP_KEY,
   loadStoredTasks,
   saveTasks,
 } from '../services/taskStorage'
@@ -234,5 +235,101 @@ describe('Automatic Task Persistence', () => {
     renderHook(() => useTasks())
 
     expect(writeSpy).not.toHaveBeenCalled()
+  })
+})
+
+
+describe('Task Recovery Integration', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  afterEach(() => {
+    cleanup()
+    vi.restoreAllMocks()
+    localStorage.clear()
+  })
+
+  it('backs up corrupted data before saving new tasks', () => {
+    localStorage.setItem(
+      TASK_STORAGE_KEY,
+      'invalid-json'
+    )
+
+    const { result } = renderHook(
+      () => useTasks()
+    )
+
+    act(() => {
+      result.current.addTask(taskInput)
+    })
+
+    expect(
+      localStorage.getItem(TASK_BACKUP_KEY)
+    ).toBe('invalid-json')
+
+    expect(loadStoredTasks()).toEqual(
+      result.current.tasks
+    )
+  })
+
+  it('does not overwrite data when backup fails', () => {
+    localStorage.setItem(
+      TASK_STORAGE_KEY,
+      'invalid-json'
+    )
+
+    vi.spyOn(
+      Storage.prototype,
+      'setItem'
+    ).mockImplementation(() => {
+      throw new Error('Storage write failed')
+    })
+
+    const { result } = renderHook(
+      () => useTasks()
+    )
+
+    act(() => {
+      result.current.addTask(taskInput)
+    })
+
+    expect(
+      result.current.tasks
+    ).toHaveLength(1)
+
+    expect(
+      localStorage.getItem(TASK_STORAGE_KEY)
+    ).toBe('invalid-json')
+  })
+
+  it('recovers valid stored tasks from mixed data', () => {
+    const timestamp =
+      '2026-12-10T10:00:00.000Z'
+
+    const validTask: Task = {
+      ...taskInput,
+      id: 'recovered-task',
+      position: 'q2',
+      isCompleted: false,
+      createdAt: timestamp,
+      updatedAt: timestamp,
+    }
+
+    localStorage.setItem(
+      TASK_STORAGE_KEY,
+      JSON.stringify([
+        validTask,
+        { id: 'invalid-task' },
+      ])
+    )
+
+    const { result } = renderHook(
+      () => useTasks()
+    )
+
+    expect(result.current.tasks).toEqual([
+      validTask,
+    ])
   })
 })

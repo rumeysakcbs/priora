@@ -1,5 +1,13 @@
 import { useReducer, useEffect, useRef } from 'react'
-import { saveTasks } from '../services/taskStorage'
+import {
+  saveTasks,
+  loadStoredTasks,
+  backupCorruptedTasks,
+} from '../services/taskStorage'
+
+import {
+  isValidTaskArray,
+} from '../utils/taskSchema'
 import { taskReducer } from '../reducers/taskReducer'
 
 
@@ -23,9 +31,19 @@ export function useTasks() {
     initializeTaskState
   )
   const lastSavedTasks = useRef(state.tasks)
-  useEffect(() => {
+useEffect(() => {
   if (lastSavedTasks.current === state.tasks) {
     return
+  }
+
+  const storedData = loadStoredTasks()
+
+  if (!isValidTaskArray(storedData)) {
+    const backedUp = backupCorruptedTasks()
+
+    if (!backedUp) {
+      return
+    }
   }
 
   const saved = saveTasks(state.tasks)

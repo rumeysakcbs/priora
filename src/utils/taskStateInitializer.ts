@@ -1,22 +1,23 @@
 
-import type { TaskState } from '../reducers/taskReducer'
+import type {
+  TaskState,
+} from '../reducers/taskReducer'
 
-import { loadStoredTasks } from '../services/taskStorage'
+import {
+  loadStoredTasks,
+} from '../services/taskStorage'
 
-import { isValidTaskArray } from './taskSchema'
+import {
+  recoverTasks,
+} from './taskRecovery'
 
 export function initializeTaskState(): TaskState {
   const storedData = loadStoredTasks()
 
-  if (!isValidTaskArray(storedData)) {
-    return {
-      tasks: [],
-      lastDeletedTask: null,
-    }
-  }
+  const recovery = recoverTasks(storedData)
 
   return {
-    tasks: storedData,
+    tasks: recovery.tasks,
     lastDeletedTask: null,
   }
 }
