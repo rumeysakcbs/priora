@@ -1,4 +1,6 @@
 
+import { GripVertical } from 'lucide-react'
+
 import { TaskInbox } from '../components/tasks/TaskInbox'
 import { CompletedTasks } from '../components/tasks/CompletedTasks'
 import { PriorityMatrix } from '../components/matrix/PriorityMatrix'
@@ -34,9 +36,10 @@ export function Dashboard({
   onToggleUrgent,
 }: DashboardProps) {
   return (
-    <main className="mx-auto max-w-7xl
-                     px-4 py-8 sm:px-6">
-
+    <main
+      className="mx-auto max-w-7xl
+                 px-4 py-8 sm:px-6"
+    >
       <div className="mb-8">
         <h2 className="text-2xl font-semibold">
           Your priorities
@@ -50,11 +53,30 @@ export function Dashboard({
         >
           Organize your tasks and focus on what matters.
         </p>
+
+        <div
+          className="mt-2 flex items-center
+                     gap-1.5 text-xs"
+          style={{
+            color: 'var(--color-text-secondary)',
+          }}
+        >
+          <GripVertical
+            size={14}
+            className="shrink-0"
+            aria-hidden="true"
+          />
+
+          <span>
+            Use the drag handle to move tasks between categories.
+          </span>
+        </div>
       </div>
 
       <div
         className="grid grid-cols-1 items-start
-                   gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)]"
+                   gap-6
+                   lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)]"
       >
         <TaskInbox
           tasks={getTasksByPosition('inbox')}

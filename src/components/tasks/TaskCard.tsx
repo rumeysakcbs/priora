@@ -1,6 +1,5 @@
 
-import { Circle } from 'lucide-react'
-
+import { Circle, CircleCheck } from 'lucide-react'
 import { TaskLabels } from './TaskLabels'
 import { TaskActions } from './TaskActions'
 import { DeadlineIndicator } from './DeadlineIndicator'
@@ -40,18 +39,34 @@ export function TaskCard({
       <div className="flex items-start gap-2">
 
         <button
-          type="button"
-          aria-label={`Complete ${task.title}`}
-          title="Complete task"
-          onClick={() => onComplete(task.id)}
-          className="mt-0.5 shrink-0
-                     transition-opacity hover:opacity-70"
-          style={{
-            color: 'var(--color-success)',
-          }}
-        >
-          <Circle size={20} aria-hidden="true" />
-        </button>
+            type="button"
+            aria-label={`Complete ${task.title}`}
+            title="Mark as complete"
+            onClick={() => onComplete(task.id)}
+            className="group relative flex h-7 w-7 shrink-0
+                        cursor-pointer items-center justify-center
+                        rounded-full transition-colors"
+            style={{
+                color: 'var(--color-success)',
+            }}
+            >
+            <Circle
+                size={20}
+                aria-hidden="true"
+                className="transition-opacity
+                        group-hover:opacity-0
+                        group-focus-visible:opacity-0"
+            />
+
+            <CircleCheck
+                size={20}
+                aria-hidden="true"
+                className="absolute opacity-0
+                        transition-opacity
+                        group-hover:opacity-100
+                        group-focus-visible:opacity-100"
+            />
+            </button>
 
         <div className="min-w-0 flex-1">
           <h4
