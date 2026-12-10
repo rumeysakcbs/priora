@@ -13,6 +13,23 @@
 ![Coverage](https://img.shields.io/badge/Coverage-97.75%25-success)
 ![Lighthouse](https://img.shields.io/badge/Lighthouse-100%2F100-success)
 
+
+## Live Demo
+
+**[Launch PRIORA](https://priora-journal.netlify.app)**
+
+PRIORA is publicly available and hosted on Netlify.
+
+No installation, account registration, or backend
+configuration is required.
+
+Task data is stored locally in each user's browser.
+
+**Source Code:** [GitHub Repository](https://github.com/rumeysakcbs/priora)
+
+---
+
+
 PRIORA is a personal task and priority management application
 built around the Eisenhower Matrix.
 
@@ -947,12 +964,16 @@ It includes:
 | Testing | Completed within agreed scope |
 | Documentation | Prepared |
 | GitHub & Deployment | Pending |
+| Documentation | Completed |
+| GitHub & Deployment | Published |
 
-The core frontend MVP and its scoped testing phase
-are complete.
 
-The application is prepared for public repository
-publication and production deployment.
+
+The frontend MVP has been completed and deployed to Netlify.
+
+Public access has been verified. Comprehensive live
+environment testing is deferred to a future iteration.
+
 
 ---
 
