@@ -22,6 +22,12 @@ export function Modal({
 
     dialog?.showModal()
 
+    const initialFocus = dialog?.querySelector<HTMLElement>(
+    '[data-initial-focus="true"]'
+)
+
+initialFocus?.focus()
+
     return () => {
       dialog?.close()
     }

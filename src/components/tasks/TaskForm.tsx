@@ -90,6 +90,7 @@ export function TaskForm({
             setTitle(event.target.value)
           }
           placeholder="What do you need to do?"
+          data-initial-focus="true"
           aria-invalid={Boolean(errors.title)}
           aria-describedby={
             errors.title
