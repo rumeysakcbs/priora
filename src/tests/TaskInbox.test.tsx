@@ -162,3 +162,21 @@ describe('TaskInbox Component', () => {
     ).toHaveBeenCalledWith(sampleTask.id)
   })
 })
+
+it('registers Inbox as a drop target', () => {
+  render(
+    <TaskInbox
+      tasks={[]}
+      {...createCallbacks()}
+    />
+  )
+
+  expect(
+    screen.getByRole('region', {
+      name: 'Task Inbox',
+    })
+  ).toHaveAttribute(
+    'data-drop-target',
+    'false'
+  )
+})

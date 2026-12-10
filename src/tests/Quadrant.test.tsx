@@ -192,3 +192,22 @@ describe('Quadrant Component', () => {
     ).toHaveBeenCalledWith(sampleTask.id)
   })
 })
+
+it('renders the initial drop target state', () => {
+  render(
+    <Quadrant
+      config={config}
+      tasks={[]}
+      {...createCallbacks()}
+    />
+  )
+
+  expect(
+    screen.getByRole('region', {
+      name: config.title,
+    })
+  ).toHaveAttribute(
+    'data-drop-target',
+    'false'
+  )
+})

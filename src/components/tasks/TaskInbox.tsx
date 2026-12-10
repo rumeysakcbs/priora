@@ -4,6 +4,7 @@ import { Inbox } from 'lucide-react'
 import { DraggableTaskCard } from '../dnd/DraggableTaskCard'
 
 import type { Task } from '../../interfaces/task'
+import { useDroppable } from '@dnd-kit/react'
 
 interface TaskInboxProps {
   tasks: Task[]
@@ -22,13 +23,22 @@ export function TaskInbox({
   onToggleImportant,
   onToggleUrgent,
 }: TaskInboxProps) {
+    const { ref, isDropTarget } = useDroppable({
+        id: 'inbox',
+    })
   return (
     <section
+      ref={ref}
+      data-drop-target={isDropTarget}
       aria-label="Task Inbox"
       className="min-w-0 rounded-2xl border p-5"
       style={{
         backgroundColor: 'var(--color-background)',
         borderColor: 'var(--color-border)',
+        outline: isDropTarget
+            ? '2px solid var(--color-accent)'
+             : 'none',
+            outlineOffset: '2px',
       }}
     >
       <div className="mb-2 flex items-center
@@ -105,3 +115,6 @@ export function TaskInbox({
     </section>
   )
 }
+
+
+

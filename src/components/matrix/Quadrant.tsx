@@ -2,7 +2,7 @@
 import { DraggableTaskCard } from '../dnd/DraggableTaskCard'
 
 import type { Task } from '../../interfaces/task'
-
+import { useDroppable } from '@dnd-kit/react'
 import type {
   QuadrantConfig,
 } from '../../constants/quadrants'
@@ -26,8 +26,13 @@ export function Quadrant({
   onToggleImportant,
   onToggleUrgent,
 }: QuadrantProps) {
+    const { ref, isDropTarget } = useDroppable({
+  id: config.id,
+})
   return (
     <section
+      ref={ref}
+      data-drop-target={isDropTarget}
       aria-label={config.title}
       className="flex min-h-64 min-w-0
                  flex-col rounded-2xl p-5"

@@ -470,3 +470,18 @@ describe('Dashboard Integration', () => {
   })
 })
 
+it('renders a drag handle for new Inbox tasks', () => {
+  render(<App />)
+
+  createTask('Prepare report')
+
+  const inbox = screen.getByRole('region', {
+    name: 'Task Inbox',
+  })
+
+  expect(
+    within(inbox).getByRole('button', {
+      name: 'Drag Prepare report',
+    })
+  ).toBeVisible()
+})
