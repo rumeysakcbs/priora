@@ -29,3 +29,11 @@ export interface CreateTaskInput {
   isImportant: boolean
   isUrgent: boolean
 }
+
+export interface UpdateTaskInput {
+  title: string
+  description?: string
+  deadline?: string
+  isImportant: boolean
+  isUrgent: boolean
+}
