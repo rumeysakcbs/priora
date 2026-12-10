@@ -46,8 +46,9 @@ export function DraggableTaskCard(
             type="button"
             aria-label={`Drag ${task.title}`}
             title="Drag to move task"
-            className="shrink-0 cursor-grab
-                       touch-none rounded-md p-1
+            className="flex min-h-11 min-w-11 shrink-0
+                        items-center justify-center
+                        cursor-grab touch-none rounded-md
                        hover:opacity-70
                        active:cursor-grabbing"
             style={{
