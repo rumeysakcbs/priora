@@ -46,7 +46,39 @@ function App() {
       <Dashboard
         tasks={taskManager.getTasksByPosition('inbox')}
         onEditTask={openEditTaskModal}
+        onDeleteTask={taskManager.deleteTask}
+        onCompleteTask={taskManager.completeTask}
+        onToggleImportant={taskManager.toggleImportant}
+        onToggleUrgent={taskManager.toggleUrgent}
       />
+
+      {taskManager.lastDeletedTask && (
+  <div
+    role="status"
+    className="fixed bottom-6 right-6
+               flex items-center gap-4
+               rounded-xl border p-4 shadow-lg"
+    style={{
+      backgroundColor: 'var(--color-surface)',
+      borderColor: 'var(--color-border)',
+    }}
+  >
+    <span className="text-sm">
+      Task deleted.
+    </span>
+
+    <button
+      type="button"
+      onClick={taskManager.undoDelete}
+      className="text-sm font-medium underline"
+      style={{
+        color: 'var(--color-accent)',
+      }}
+    >
+      Undo
+    </button>
+  </div>
+)}
 
       {isTaskModalOpen && (
         <TaskModal

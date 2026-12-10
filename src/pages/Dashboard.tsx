@@ -1,16 +1,26 @@
 
-import { Inbox, Pencil } from 'lucide-react'
+import { Inbox } from 'lucide-react'
+
+import { TaskCard } from '../components/tasks/TaskCard'
 
 import type { Task } from '../interfaces/task'
 
 interface DashboardProps {
   tasks: Task[]
   onEditTask: (task: Task) => void
+  onDeleteTask: (id: string) => void
+  onCompleteTask: (id: string) => void
+  onToggleImportant: (id: string) => void
+  onToggleUrgent: (id: string) => void
 }
 
 export function Dashboard({
   tasks,
   onEditTask,
+  onDeleteTask,
+  onCompleteTask,
+  onToggleImportant,
+  onToggleUrgent,
 }: DashboardProps) {
   return (
     <main className="mx-auto max-w-7xl px-6 py-8">
@@ -30,19 +40,26 @@ export function Dashboard({
       <section
         className="mt-8 max-w-md rounded-2xl border p-5"
         style={{
-          backgroundColor: 'var(--color-surface)',
+          backgroundColor: 'var(--color-background)',
           borderColor: 'var(--color-border)',
         }}
       >
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4 flex items-center
+                        justify-between">
           <div className="flex items-center gap-2">
             <Inbox size={20} aria-hidden="true" />
 
             <h3 className="font-semibold">Inbox</h3>
           </div>
 
-          <span className="text-sm">
-            {tasks.length} tasks
+          <span
+            className="text-sm"
+            style={{
+              color: 'var(--color-text-secondary)',
+            }}
+          >
+            {tasks.length}{' '}
+            {tasks.length === 1 ? 'task' : 'tasks'}
           </span>
         </div>
 
@@ -59,46 +76,15 @@ export function Dashboard({
 
         <div className="space-y-3">
           {tasks.map((task) => (
-            <article
+            <TaskCard
               key={task.id}
-              className="rounded-xl border p-4"
-              style={{
-                backgroundColor: 'var(--color-background)',
-                borderColor: 'var(--color-border)',
-              }}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <h4 className="min-w-0 break-words font-medium">
-                  {task.title}
-                </h4>
-
-                <button
-                  type="button"
-                  aria-label={`Edit ${task.title}`}
-                  onClick={() => onEditTask(task)}
-                  className="shrink-0 rounded-lg p-1"
-                >
-                  <Pencil size={16} aria-hidden="true" />
-                </button>
-              </div>
-
-              {task.description && (
-                <p className="mt-2 break-words text-sm">
-                  {task.description}
-                </p>
-              )}
-
-              {task.deadline && (
-                <p className="mt-2 text-xs">
-                  Due: {task.deadline}
-                </p>
-              )}
-
-              <div className="mt-2 flex gap-2 text-xs">
-                {task.isImportant && <span>Important</span>}
-                {task.isUrgent && <span>Urgent</span>}
-              </div>
-            </article>
+              task={task}
+              onEdit={onEditTask}
+              onDelete={onDeleteTask}
+              onComplete={onCompleteTask}
+              onToggleImportant={onToggleImportant}
+              onToggleUrgent={onToggleUrgent}
+            />
           ))}
         </div>
       </section>

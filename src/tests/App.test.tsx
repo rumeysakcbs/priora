@@ -194,3 +194,103 @@ describe('PRIORA Application', () => {
     ).not.toBeInTheDocument()
   })
 })
+
+describe('Task Card Integration', () => {
+  it('toggles the Important label', () => {
+    render(<App />)
+
+    createTask('Prepare report')
+
+    const checkbox = screen.getByRole(
+      'checkbox',
+      { name: 'Important' }
+    )
+
+    expect(checkbox).not.toBeChecked()
+
+    fireEvent.click(checkbox)
+
+    expect(checkbox).toBeChecked()
+
+    expect(
+      screen.getByRole('heading', {
+        name: 'Prepare report',
+      })
+    ).toBeInTheDocument()
+  })
+
+  it('toggles the Urgent label', () => {
+    render(<App />)
+
+    createTask('Prepare report')
+
+    const checkbox = screen.getByRole(
+      'checkbox',
+      { name: 'Urgent' }
+    )
+
+    expect(checkbox).not.toBeChecked()
+
+    fireEvent.click(checkbox)
+
+    expect(checkbox).toBeChecked()
+
+    expect(
+      screen.getByRole('checkbox', {
+        name: 'Important',
+      })
+    ).not.toBeChecked()
+  })
+
+  it('deletes and restores a task using Undo', () => {
+    render(<App />)
+
+    createTask('Prepare report')
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Delete Prepare report',
+      })
+    )
+
+    expect(
+      screen.queryByRole('heading', {
+        name: 'Prepare report',
+      })
+    ).not.toBeInTheDocument()
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Undo',
+      })
+    )
+
+    expect(
+      screen.getByRole('heading', {
+        name: 'Prepare report',
+      })
+    ).toBeInTheDocument()
+  })
+
+  it('removes a completed task from Inbox', () => {
+    render(<App />)
+
+    createTask('Prepare report')
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Complete Prepare report',
+      })
+    )
+
+    expect(
+      screen.queryByRole('heading', {
+        name: 'Prepare report',
+      })
+    ).not.toBeInTheDocument()
+
+    expect(
+      screen.getByText('Your inbox is empty.')
+    ).toBeInTheDocument()
+  })
+})
