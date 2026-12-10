@@ -1,48 +1,66 @@
+
 @import "tailwindcss";
 
-/* Light theme */
+/* ==============================
+   Light Theme
+   ============================== */
+
 :root {
   color-scheme: light;
 
+  /* Main colors */
   --color-background: #f8f4ed;
   --color-surface: #fffcf7;
   --color-text-primary: #52483e;
-  --color-text-secondary: #75695b;
+  --color-text-secondary: #695d50;
   --color-accent: #71664f;
   --color-border: #e8ded1;
+  --color-input-border: #958674;
 
+  /* Eisenhower matrix colors */
   --color-q1: #f0dcd1;
   --color-q2: #dce5d6;
   --color-q3: #efe4c8;
   --color-q4: #e5dfe8;
 
+  /* Status colors */
   --color-warning: #956819;
   --color-danger: #b94444;
   --color-success: #586e4b;
 }
 
-/* Dark theme */
+/* ==============================
+   Dark Theme
+   ============================== */
+
 [data-theme="dark"] {
   color-scheme: dark;
 
+  /* Main colors */
   --color-background: #242722;
   --color-surface: #34382f;
   --color-text-primary: #e9e2d4;
   --color-text-secondary: #bdb5a4;
   --color-accent: #d6c6a9;
   --color-border: #45483f;
+  --color-input-border: #85877c;
 
+  /* Eisenhower matrix colors */
   --color-q1: #503c36;
   --color-q2: #354638;
   --color-q3: #4b4431;
   --color-q4: #433d4a;
 
+  /* Status colors */
   --color-warning: #e7c584;
   --color-danger: #f28c8c;
   --color-success: #b9cfaf;
 }
 
-/* Global styles */
+/* ==============================
+   Global Styles
+   ============================== */
+
 body {
   margin: 0;
   min-width: 320px;
@@ -66,14 +84,28 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Keyboard accessibility */
+/* ==============================
+   Keyboard Accessibility
+   ============================== */
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
-/* Custom scrollbar */
+/* ==============================
+   Accessible Form Placeholders
+   ============================== */
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+/* ==============================
+   Custom Scrollbar
+   ============================== */
 
 .custom-scrollbar {
   scrollbar-width: thin;

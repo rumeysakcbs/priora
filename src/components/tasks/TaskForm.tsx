@@ -21,7 +21,7 @@ interface TaskFormProps {
 
 const fieldStyle = {
   backgroundColor: 'var(--color-background)',
-  borderColor: 'var(--color-border)',
+  borderColor: 'var(--color-input-border)',
   color: 'var(--color-text-primary)',
 }
 
