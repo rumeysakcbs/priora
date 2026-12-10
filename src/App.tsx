@@ -1,54 +1,50 @@
 
+import { useState } from 'react'
+
 import { useTheme } from './hooks/useTheme'
-import { ThemeToggle } from './components/layout/ThemeToggle'
+import { Header } from './components/layout/Header'
+import { Dashboard } from './pages/Dashboard'
 
 function App() {
   const { theme, toggleTheme } = useTheme()
 
+  const [isTaskModalOpen, setIsTaskModalOpen] =
+    useState(false)
+
   return (
-    <main
-      className="relative flex min-h-screen
-                 items-center justify-center p-6"
-    >
-      <div className="absolute right-6 top-6">
-        <ThemeToggle
-          theme={theme}
-          onToggle={toggleTheme}
-        />
-      </div>
+    <div className="min-h-screen">
+      <Header
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onNewTask={() => setIsTaskModalOpen(true)}
+      />
 
-      <section
-        className="rounded-2xl border p-10
-                   text-center shadow-sm"
-        style={{
-          backgroundColor: 'var(--color-surface)',
-          borderColor: 'var(--color-border)',
-        }}
-      >
-        <h1 className="text-5xl font-bold tracking-wide">
-          PRIORA
-        </h1>
+      <Dashboard />
 
-        <p
-          className="mt-4"
-          style={{
-            color: 'var(--color-text-secondary)',
-          }}
+      {isTaskModalOpen && (
+        <div
+          className="mx-auto max-w-7xl px-6"
         >
-          Make space for what matters.
-        </p>
+          <div
+            className="rounded-xl border p-4"
+            style={{
+              backgroundColor: 'var(--color-surface)',
+              borderColor: 'var(--color-border)',
+            }}
+          >
+            <p>Task creation form coming soon.</p>
 
-        <button
-          className="mt-6 rounded-lg px-6 py-3"
-          style={{
-            backgroundColor: 'var(--color-accent)',
-            color: 'var(--color-background)',
-          }}
-        >
-          Get Started
-        </button>
-      </section>
-    </main>
+            <button
+              type="button"
+              className="mt-3 underline"
+              onClick={() => setIsTaskModalOpen(false)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
 
