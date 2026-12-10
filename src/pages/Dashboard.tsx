@@ -1,22 +1,27 @@
 
 import { TaskInbox } from '../components/tasks/TaskInbox'
+import { CompletedTasks } from '../components/tasks/CompletedTasks'
 
 import type { Task } from '../interfaces/task'
 
 interface DashboardProps {
   tasks: Task[]
+  completedTasks: Task[]
   onEditTask: (task: Task) => void
   onDeleteTask: (id: string) => void
   onCompleteTask: (id: string) => void
+  onRestoreTask: (id: string) => void
   onToggleImportant: (id: string) => void
   onToggleUrgent: (id: string) => void
 }
 
 export function Dashboard({
   tasks,
+  completedTasks,
   onEditTask,
   onDeleteTask,
   onCompleteTask,
+  onRestoreTask,
   onToggleImportant,
   onToggleUrgent,
 }: DashboardProps) {
@@ -43,6 +48,14 @@ export function Dashboard({
           onCompleteTask={onCompleteTask}
           onToggleImportant={onToggleImportant}
           onToggleUrgent={onToggleUrgent}
+        />
+      </div>
+
+      <div className="mt-8">
+        <CompletedTasks
+          tasks={completedTasks}
+          onRestoreTask={onRestoreTask}
+          onDeleteTask={onDeleteTask}
         />
       </div>
     </main>

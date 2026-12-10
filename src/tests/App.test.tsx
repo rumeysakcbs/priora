@@ -5,6 +5,7 @@ import {
   render,
   screen,
   fireEvent,
+  within,
 } from '@testing-library/react'
 
 import App from '../App'
@@ -294,3 +295,127 @@ describe('Task Card Integration', () => {
     ).toBeInTheDocument()
   })
 })
+
+
+describe('Completed Tasks Integration', () => {
+  it('displays completed tasks in the completed section', () => {
+    render(<App />)
+
+    createTask('Prepare report')
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Complete Prepare report',
+      })
+    )
+
+    const inbox = screen.getByRole('region', {
+      name: 'Task Inbox',
+    })
+
+    expect(
+      within(inbox).queryByRole('heading', {
+        name: 'Prepare report',
+      })
+    ).not.toBeInTheDocument()
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: /Completed Tasks/,
+      })
+    )
+
+    const completed = screen.getByRole('region', {
+      name: 'Completed Tasks',
+    })
+
+    expect(
+      within(completed).getByRole('heading', {
+        name: 'Prepare report',
+      })
+    ).toBeVisible()
+  })
+
+  it('restores a completed task to Inbox', () => {
+    render(<App />)
+
+    createTask('Prepare report')
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Complete Prepare report',
+      })
+    )
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: /Completed Tasks/,
+      })
+    )
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Restore Prepare report',
+      })
+    )
+
+    const inbox = screen.getByRole('region', {
+      name: 'Task Inbox',
+    })
+
+    expect(
+      within(inbox).getByRole('heading', {
+        name: 'Prepare report',
+      })
+    ).toBeVisible()
+
+    expect(
+      screen.getByText('No completed tasks yet.')
+    ).toBeVisible()
+  })
+
+  it('deletes and restores a completed task using Undo', () => {
+    render(<App />)
+
+    createTask('Prepare report')
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Complete Prepare report',
+      })
+    )
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: /Completed Tasks/,
+      })
+    )
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Delete Prepare report',
+      })
+    )
+
+    expect(
+      screen.getByText('No completed tasks yet.')
+    ).toBeVisible()
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Undo',
+      })
+    )
+
+    const completed = screen.getByRole('region', {
+      name: 'Completed Tasks',
+    })
+
+    expect(
+      within(completed).getByRole('heading', {
+        name: 'Prepare report',
+      })
+    ).toBeVisible()
+  })
+})
+

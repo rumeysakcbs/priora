@@ -44,12 +44,14 @@ function App() {
       />
 
       <Dashboard
-        tasks={taskManager.getTasksByPosition('inbox')}
-        onEditTask={openEditTaskModal}
-        onDeleteTask={taskManager.deleteTask}
-        onCompleteTask={taskManager.completeTask}
-        onToggleImportant={taskManager.toggleImportant}
-        onToggleUrgent={taskManager.toggleUrgent}
+          tasks={taskManager.getTasksByPosition('inbox')}
+          completedTasks={taskManager.completedTasks}
+          onEditTask={openEditTaskModal}
+          onDeleteTask={taskManager.deleteTask}
+          onCompleteTask={taskManager.completeTask}
+          onRestoreTask={taskManager.restoreTask}
+          onToggleImportant={taskManager.toggleImportant}
+          onToggleUrgent={taskManager.toggleUrgent}
       />
 
       {taskManager.lastDeletedTask && (
