@@ -1,13 +1,20 @@
 
 import { TaskInbox } from '../components/tasks/TaskInbox'
 import { CompletedTasks } from '../components/tasks/CompletedTasks'
-import { MatrixLayout } from '../components/matrix/MatrixLayout'
+import { PriorityMatrix } from '../components/matrix/PriorityMatrix'
 
-import type { Task } from '../interfaces/task'
+import type {
+  Task,
+  TaskPosition,
+} from '../interfaces/task'
 
 interface DashboardProps {
-  tasks: Task[]
+  getTasksByPosition: (
+    position: TaskPosition
+  ) => Task[]
+
   completedTasks: Task[]
+
   onEditTask: (task: Task) => void
   onDeleteTask: (id: string) => void
   onCompleteTask: (id: string) => void
@@ -17,7 +24,7 @@ interface DashboardProps {
 }
 
 export function Dashboard({
-  tasks,
+  getTasksByPosition,
   completedTasks,
   onEditTask,
   onDeleteTask,
@@ -50,7 +57,7 @@ export function Dashboard({
                    gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)]"
       >
         <TaskInbox
-          tasks={tasks}
+          tasks={getTasksByPosition('inbox')}
           onEditTask={onEditTask}
           onDeleteTask={onDeleteTask}
           onCompleteTask={onCompleteTask}
@@ -58,7 +65,14 @@ export function Dashboard({
           onToggleUrgent={onToggleUrgent}
         />
 
-        <MatrixLayout />
+        <PriorityMatrix
+          getTasksByPosition={getTasksByPosition}
+          onEditTask={onEditTask}
+          onDeleteTask={onDeleteTask}
+          onCompleteTask={onCompleteTask}
+          onToggleImportant={onToggleImportant}
+          onToggleUrgent={onToggleUrgent}
+        />
       </div>
 
       <div className="mt-8">

@@ -44,7 +44,7 @@ function App() {
       />
 
       <Dashboard
-          tasks={taskManager.getTasksByPosition('inbox')}
+          getTasksByPosition={taskManager.getTasksByPosition}
           completedTasks={taskManager.completedTasks}
           onEditTask={openEditTaskModal}
           onDeleteTask={taskManager.deleteTask}
