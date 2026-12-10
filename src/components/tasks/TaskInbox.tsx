@@ -1,7 +1,7 @@
 
 import { Inbox } from 'lucide-react'
 
-import { TaskCard } from './TaskCard'
+import { DraggableTaskCard } from '../dnd/DraggableTaskCard'
 
 import type { Task } from '../../interfaces/task'
 
@@ -90,7 +90,7 @@ export function TaskInbox({
       ) : (
         <div className="space-y-3">
           {tasks.map((task) => (
-            <TaskCard
+            <DraggableTaskCard
               key={task.id}
               task={task}
               onEdit={onEditTask}

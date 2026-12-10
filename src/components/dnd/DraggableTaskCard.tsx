@@ -1,0 +1,62 @@
+
+import { useDraggable } from '@dnd-kit/react'
+
+import { GripVertical } from 'lucide-react'
+
+import type { ComponentProps } from 'react'
+
+import { TaskCard } from '../tasks/TaskCard'
+
+type DraggableTaskCardProps = ComponentProps<
+  typeof TaskCard
+>
+
+export function DraggableTaskCard(
+  props: DraggableTaskCardProps
+) {
+  const { task } = props
+
+  const {
+    ref,
+    handleRef,
+    isDragging,
+  } = useDraggable({
+    id: task.id,
+  })
+
+  return (
+    <div
+      ref={ref}
+      className="relative min-w-0"
+      data-dragging={isDragging}
+      style={{
+        opacity: isDragging ? 0.65 : 1,
+        zIndex: isDragging ? 50 : undefined,
+      }}
+    >
+      <TaskCard
+        {...props}
+        dragHandle={
+          <button
+            ref={handleRef}
+            type="button"
+            aria-label={`Drag ${task.title}`}
+            title="Drag to move task"
+            className="shrink-0 cursor-grab
+                       touch-none rounded-md p-1
+                       hover:opacity-70
+                       active:cursor-grabbing"
+            style={{
+              color: 'var(--color-text-secondary)',
+            }}
+          >
+            <GripVertical
+              size={18}
+              aria-hidden="true"
+            />
+          </button>
+        }
+      />
+    </div>
+  )
+}

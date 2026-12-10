@@ -2,7 +2,7 @@
 import { describe, it, expect, vi } from 'vitest'
 
 import {
-  render,
+  render as rtlRender,
   screen,
   fireEvent,
 } from '@testing-library/react'
@@ -10,6 +10,18 @@ import {
 import { TaskInbox } from '../components/tasks/TaskInbox'
 
 import type { Task } from '../interfaces/task'
+
+import { DragDropProvider } from '@dnd-kit/react'
+
+import type { ReactNode } from 'react'
+
+function render(ui: ReactNode) {
+  return rtlRender(
+    <DragDropProvider>
+      {ui}
+    </DragDropProvider>
+  )
+}
 
 const timestamp = '2026-12-10T10:00:00Z'
 

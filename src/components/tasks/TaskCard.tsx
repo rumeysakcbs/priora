@@ -6,6 +6,7 @@ import { TaskActions } from './TaskActions'
 import { DeadlineIndicator } from './DeadlineIndicator'
 
 import type { Task } from '../../interfaces/task'
+import type { ReactNode } from 'react'
 
 interface TaskCardProps {
   task: Task
@@ -14,6 +15,7 @@ interface TaskCardProps {
   onComplete: (id: string) => void
   onToggleImportant: (id: string) => void
   onToggleUrgent: (id: string) => void
+  dragHandle?: ReactNode
 }
 
 export function TaskCard({
@@ -23,6 +25,7 @@ export function TaskCard({
   onComplete,
   onToggleImportant,
   onToggleUrgent,
+  dragHandle,
 }: TaskCardProps) {
   return (
     <article
@@ -50,9 +53,16 @@ export function TaskCard({
         </button>
 
         <div className="min-w-0 flex-1">
-          <h4 className="break-words font-medium">
-            {task.title}
-          </h4>
+            <div className="flex items-start justify-between gap-2">
+                <h4 className="break-words font-medium">
+                    {task.title}
+            
+                </h4>
+
+                {dragHandle}
+                </div>
+                    
+
 
           {task.description && (
             <p

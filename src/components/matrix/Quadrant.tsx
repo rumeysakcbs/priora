@@ -1,5 +1,5 @@
 
-import { TaskCard } from '../tasks/TaskCard'
+import { DraggableTaskCard } from '../dnd/DraggableTaskCard'
 
 import type { Task } from '../../interfaces/task'
 
@@ -89,7 +89,7 @@ export function Quadrant({
       ) : (
         <div className="mt-5 space-y-3">
           {tasks.map((task) => (
-            <TaskCard
+            <DraggableTaskCard
               key={task.id}
               task={task}
               onEdit={onEditTask}
